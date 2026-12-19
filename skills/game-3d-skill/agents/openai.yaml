@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game 3D Skill"
+  short_description: "Buat, mainkan, dan uji game 3D di browser dengan Three.js"
+  default_prompt: "Gunakan $game-3d-skill untuk membuat game 3D orisinal di browser, menguji gameplay, dan mengekspor satu HTML offline."

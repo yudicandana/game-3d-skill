@@ -1,0 +1,14 @@
+{
+  "name": "sunbreak-flight-project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/check-flight.mjs",
+    "build": "node tools/build.mjs",
+    "test:browser": "node tools/browser.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.61.1"
+  }
+}
