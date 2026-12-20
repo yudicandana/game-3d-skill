@@ -1,0 +1,36 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'})
+try{
+const page=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:390,height:844},deviceScaleFactor:1,offline:true})
+const errors=[]
+page.on('pageerror',e=>errors.push(e.message))
+page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,160))})
+page.on('request',r=>{if(!/^(file:|blob:|data:)/.test(r.url()))errors.push('extra request')})
+const shot=async n=>{await page.waitForTimeout(300);await page.screenshot({path:'qa/'+n+'.jpg',type:'jpeg',quality:90})}
+page.setDefaultTimeout(6000)
+await page.goto(new URL('../Siaran-Terakhir.html',import.meta.url).href)
+await page.waitForSelector('#loading',{state:'hidden'})
+await shot('phone')
+await page.tap('#start');await page.tap('#use');await shot('phone2')
+await page.tap('#flash');await page.locator('#battery.off').waitFor()
+await page.tap('#map');await shot('phonemap')
+await page.tap('[data-do=resume]')
+await page.setViewportSize({width:844,height:390})
+await page.tap('#use')
+await shot('land')
+const session=await page.context().newCDPSession(page)
+const touch=(type,x,y)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y}]:[]})
+const pos=await page.locator('#stick').boundingBox()
+await touch('touchStart',pos.x+pos.width*.5,pos.y+pos.height*.5)
+await touch('touchMove',pos.x+2,pos.y+pos.height*.5)
+await page.waitForTimeout(1500)
+await touch('touchEnd')
+await touch('touchStart',610,217);await touch('touchMove',536,209);await touch('touchEnd')
+await shot('moved')
+assert.equal(await page.locator('#prompt').textContent(),'')
+await page.tap('#pause');await page.tap('[data-do=menu]');await shot('land2')
+await page.locator('#start').waitFor()
+assert.deepEqual(errors,[])
+console.log('Touch OK')
+}finally{await browser.close()}

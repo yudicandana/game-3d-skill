@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<title>Siaran Terakhir · Radio Malam 93.7 FM</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b100f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230e1414' width='32' height='32' rx='6'/%3E%3Ccircle fill='%23ff4e33' cx='16' cy='16' r='9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="film"></div>
+<div id="hud" hidden>
+ <div id="objective"><div id="sector"></div><b id="goal">Temukan tiga pita</b><span id="slots"></span></div>
+ <div id="gauge"><div id="noise"></div><div id="battery"></div></div>
+ <div id="reticle"></div><div id="prompt"></div><div id="notice"></div>
+ <div id="helpLine"></div><div id="alert"></div>
+</div>
+<div id="receiver" hidden>
+ <div class="tune-title">Setel ke <strong>93,7 FM</strong><span id="timer"></span></div>
+ <div class="dial">
+  <button id="minus" aria-label="Turunkan frekuensi">−</button>
+  <div class="bands"><canvas id="wave" width="600" height="96"></canvas><b id="freq"></b></div>
+  <button id="plus" aria-label="Naikkan frekuensi">+</button>
+ </div>
+ <div class="bar"><span id="progress"></span></div>
+ <div id="tuneInfo"></div>
+</div>
+<div id="overlay">
+ <header><svg viewBox="0 0 60 42" width="50" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 17v8M9 11v20M15 4v34M21 16v10M27 10v22M33 2v38M39 12v18M45 17v8M51 8v26M57 18v6"/></svg>RADIO MALAM <strong>93.7 FM</strong></header>
+ <div id="front">
+  <div class="eyebrow"><i></i> ARSIP SUARA &nbsp; / &nbsp; NO. 0317</div>
+  <h1 aria-label="Siaran Terakhir"><canvas id="title" width="1280" height="680"></canvas></h1>
+  <p>Tiga pita hilang. Satu siaran belum selesai.<br>Di lorong itu, ada yang mendengarkan.</p>
+  <div class="actions">
+   <button id="start" class="primary"><svg viewBox="0 0 24 24"><path d="M5 3L21 12L5 21Z"/></svg>Mulai permainan</button>
+   <button id="how">Cara main <span>?</span></button>
+  </div>
+ </div>
+ <div id="dialog" hidden></div>
+ <footer><div id="phones"></div><div id="time"><i></i> REC &nbsp; <span>03:17:00</span></div></footer>
+</div>
+<div id="buttons">
+ <button id="map" aria-label="Peta" title="Peta (M)" hidden></button>
+ <button id="sound" aria-label="Suara" title="Suara (V)"></button>
+ <button id="full" aria-label="Layar penuh" title="Layar penuh"></button>
+ <button id="pause" aria-label="Jeda" title="Jeda (P)" hidden></button>
+</div>
+<div id="mobile" hidden><div id="stick"><b></b></div><button id="run">Lari</button><button id="flash">Senter</button><button id="use">Ambil</button></div>
+<div id="loading">Mencari frekuensi …</div>
+<script type="module" src="./main.js"></script>
+</body></html>
